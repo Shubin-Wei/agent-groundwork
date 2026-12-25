@@ -1,0 +1,19 @@
+{
+  "check": {
+    "quick": [],
+    "full": []
+  },
+  "check_on_stop": true,
+  "protected": [],
+  "ask_before": [],
+  "scratch": ".scratch",
+  "clutter": [
+    "tmp_*", "temp_*", "debug_*", "scratch_*", "*.tmp", "*.bak", "*.orig", "*.log", "nohup.out",
+    "*_old.*", "*_backup.*", "*_copy.*", "* copy.*", "*_tmp.*"
+  ],
+  "clutter_in_root": [
+    "plan*.md", "notes*.md", "todo*.md", "summary*.md", "*_summary.md", "*_report.md", "*_plan.md",
+    "implementation*.md", "test_*.sh", "output*.txt", "result*.txt"
+  ],
+  "clutter_allowed": []
+}
