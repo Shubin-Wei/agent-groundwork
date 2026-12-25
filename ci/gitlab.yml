@@ -1,0 +1,12 @@
+# Include this file from .gitlab-ci.yml:
+#   include:
+#     - local: .gitlab/harness.yml
+harness:
+  image: python:3.12
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+  script:
+    # Add the commands that install this project's dependencies here.
+    - python3 .agents/harness/harness.py doctor
+    - python3 .agents/harness/harness.py check full
