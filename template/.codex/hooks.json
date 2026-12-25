@@ -1,0 +1,13 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {"hooks": [{"type": "command", "command": "@PYTHON@ \"$(git rev-parse --show-toplevel)/.agents/harness/hook.py\" codex start", "timeout": 30}]}
+    ],
+    "PreToolUse": [
+      {"matcher": "Bash|apply_patch", "hooks": [{"type": "command", "command": "@PYTHON@ \"$(git rev-parse --show-toplevel)/.agents/harness/hook.py\" codex pre", "timeout": 30}]}
+    ],
+    "Stop": [
+      {"hooks": [{"type": "command", "command": "@PYTHON@ \"$(git rev-parse --show-toplevel)/.agents/harness/hook.py\" codex stop", "timeout": 600}]}
+    ]
+  }
+}

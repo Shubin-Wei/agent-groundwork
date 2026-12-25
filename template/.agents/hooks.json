@@ -1,0 +1,18 @@
+{
+  "agent-harness": {
+    "SessionStart": [
+      {"type": "command", "command": "@PYTHON@ \"$(git rev-parse --show-toplevel)/.agents/harness/hook.py\" antigravity start", "timeout": 30}
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {"type": "command", "command": "@PYTHON@ \"$(git rev-parse --show-toplevel)/.agents/harness/hook.py\" antigravity pre", "timeout": 30}
+        ]
+      }
+    ],
+    "Stop": [
+      {"type": "command", "command": "@PYTHON@ \"$(git rev-parse --show-toplevel)/.agents/harness/hook.py\" antigravity stop", "timeout": 600}
+    ]
+  }
+}

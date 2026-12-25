@@ -1,0 +1,13 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {"hooks": [{"type": "command", "command": "@PYTHON@", "args": ["${CLAUDE_PROJECT_DIR}/.agents/harness/hook.py", "claude", "start"], "timeout": 30}]}
+    ],
+    "PreToolUse": [
+      {"matcher": "Bash|Write|Edit|NotebookEdit", "hooks": [{"type": "command", "command": "@PYTHON@", "args": ["${CLAUDE_PROJECT_DIR}/.agents/harness/hook.py", "claude", "pre"], "timeout": 30}]}
+    ],
+    "Stop": [
+      {"hooks": [{"type": "command", "command": "@PYTHON@", "args": ["${CLAUDE_PROJECT_DIR}/.agents/harness/hook.py", "claude", "stop"], "timeout": 600}]}
+    ]
+  }
+}
